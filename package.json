@@ -1,0 +1,27 @@
+{
+  "name": "dashmade-v2",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22.2" },
+  "scripts": {
+    "build": "node build.mjs",
+    "typecheck": "tsc --noEmit",
+    "start": "node server/index.mjs",
+    "dev": "node build.mjs --watch & SEED_DEMO=1 node server/index.mjs",
+    "seed:sql": "node scripts/seed-sql.mjs > supabase/seed.sql",
+    "admin:hash": "node scripts/hash-password.mjs",
+    "test": "node tests/api.test.mjs && node tests/e2e.test.mjs"
+  },
+  "dependencies": {
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "esbuild": "^0.25.0",
+    "playwright": "^1.50.0",
+    "typescript": "^5.7.0"
+  }
+}
